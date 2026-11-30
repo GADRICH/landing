@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ brand }} - {{ tagline }}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#home"><i class="bi bi-piggy-bank-fill"></i> {{ brand }}</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item"><a class="btn btn-brand ms-lg-2" href="#contact">Join Waitlist</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="container">
+    <h1>{{ tagline }}</h1>
+    <p class="mt-3 mb-4">{{ brand }} helps you set goals, save small amounts, and reach them faster, with no stress.</p>
+    <a href="#contact" class="btn btn-gold btn-lg">Join the Waitlist</a>
+  </div>
+</header>
+
+<section id="features" class="bg-mist">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Why people love {{ brand }}</h2>
+      <p class="text-muted">Everything you need to build a saving habit.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="feature"><i class="bi bi-bullseye"></i><h5 class="mt-3">Clear goals</h5><p class="mb-0 text-muted">Set a target, like rent or a new phone, and see your progress.</p></div></div>
+      <div class="col-md-4"><div class="feature"><i class="bi bi-bell"></i><h5 class="mt-3">Gentle reminders</h5><p class="mb-0 text-muted">Get a friendly nudge so saving never slips your mind.</p></div></div>
+      <div class="col-md-4"><div class="feature"><i class="bi bi-shield-check"></i><h5 class="mt-3">Safe and private</h5><p class="mb-0 text-muted">Your details stay protected. We never share them.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-md-6">
+        <h2 class="section-title">About us</h2>
+        <p class="text-muted">{{ brand }} started with a simple idea: saving should feel easy. We are a small team building tools that turn tiny daily savings into big results.</p>
+        <p class="text-muted">Join the waitlist and be among the first to try it.</p>
+      </div>
+      <div class="col-md-6"><img src="{{ url_for('static', filename='images/about.svg') }}" alt="About {{ brand }}"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-mist">
+  <div class="container">
+    <h2 class="section-title text-center mb-5">What early users say</h2>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="quote"><p>"I saved more in two months than in the whole last year."</p><strong>Amaka O.</strong><div class="text-muted small">Teacher</div></div></div>
+      <div class="col-md-4"><div class="quote"><p>"Simple, clean, and the reminders actually work for me."</p><strong>Chidi E.</strong><div class="text-muted small">Student</div></div></div>
+      <div class="col-md-4"><div class="quote"><p>"Finally a savings tool that does not feel complicated."</p><strong>Ngozi A.</strong><div class="text-muted small">Shop owner</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container" style="max-width:640px">
+    <h2 class="section-title text-center">Join the waitlist</h2>
+    <p class="text-center text-muted mb-4">Leave your details or ask us anything.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}" role="alert">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('contact') }}">
+      <div class="mb-3"><input type="text" name="name" class="form-control" placeholder="Your name" required></div>
+      <div class="mb-3"><input type="email" name="email" class="form-control" placeholder="Your email" required></div>
+      <div class="mb-3"><textarea name="message" rows="4" class="form-control" placeholder="Message (optional)"></textarea></div>
+      <button type="submit" class="btn btn-brand w-100">Send</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+    <span>&copy; 2026 {{ brand }}. All rights reserved.</span>
+    <span><a href="#home">Back to top</a></span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
